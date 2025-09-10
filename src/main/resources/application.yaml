@@ -17,6 +17,10 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    group-id: achievement_service
+
   data:
     redis:
       port: 6379
@@ -24,6 +28,8 @@ spring:
       channel:
         achievement: achievement_channel
         follower: follower_channel
+  executor:
+    multiplier: 1.5
 
 server:
   port: 8085
